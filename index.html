@@ -212,7 +212,7 @@ h1 em{font-style:normal;color:var(--orange)}
 .about-grid,.contact-box,.social-inner{grid-template-columns:1fr;gap:25px}
 .features,.social-links{grid-template-columns:1fr}
 .feature{padding:17px}
-.category-tabs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}
+.category-tabs{overflow:visible;flex-wrap:wrap;justify-content:center;padding-bottom:0}
 .category-tab{white-space:nowrap}
 .product-photo{height:auto;aspect-ratio:1.12}
 .white-product .product-photo{aspect-ratio:1/1}
@@ -276,6 +276,43 @@ h1 em{font-style:normal;color:var(--orange)}
 @keyframes chevLaunch{to{transform:translateY(-40px);opacity:0}}
 @media(max-width:760px){.to-top{right:14px;bottom:78px;width:50px;height:50px}}
 @media(prefers-reduced-motion:reduce){.arrow-down,.hero .pill,.to-top .chev,.cart-button:hover svg,.reach-btn:hover svg,.add-cart.added,.ripple,.cart-button b.bump{animation:none!important}.pill::after,.add-cart::after,.mini-btn::after,.outline::after{display:none}}
+
+/* ===== round 3: highlight hovers, brand colours, centred tabs ===== */
+.category-tabs{justify-content:center}
+.category-tab,.pill,.outline,.add-cart,.mini-btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.category-tab{min-width:84px}
+@media(max-width:760px){.category-tabs{gap:8px;margin-left:auto;margin-right:auto}.category-tab{flex:1 1 calc(33.333% - 8px);min-width:0;padding:11px 6px;font-size:.72rem;white-space:normal}.category-tab[data-category="custom"]{flex-basis:100%}}
+/* highlight on hover */
+.pill:hover,.add-cart:hover,.mini-btn:hover{background:linear-gradient(135deg,#FF9A3C,#FF5A1F 55%,#E0301E);border-color:#FF7A2C;color:#fff;box-shadow:0 0 0 3px rgba(255,154,60,.35),0 10px 24px rgba(255,90,31,.5)}
+.outline:hover,.category-tab:hover,.cart-button:hover{background:linear-gradient(135deg,#FFD23F,#FF9A3C);border-color:#FF9A3C;color:var(--ink);box-shadow:0 0 0 3px rgba(255,210,63,.4),0 10px 24px rgba(255,154,60,.45)}
+.category-tab.active:hover{background:linear-gradient(135deg,#FF9A3C,#FF5A1F);color:#fff}
+.cart-button:hover svg{stroke:var(--ink)}
+.cart-button:hover b{background:var(--ink)}
+.outline.wa:hover .wa-ico{color:var(--ink)}
+.font-chip:hover{background:#FFF1DC;border-color:var(--orange);box-shadow:0 0 0 3px rgba(217,84,30,.18),0 5px 12px rgba(17,17,17,.14)}
+.qty button:hover{background:linear-gradient(135deg,#FF9A3C,#FF5A1F);color:#fff}
+/* social boxes: brand colours */
+.social-link{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.3,1.4,.5,1),box-shadow .25s,background .25s,border-color .25s,color .25s}
+.social-link span:last-child,.social-link small{transition:color .25s}
+.social-link .social-icon{transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .25s,color .25s,border-color .25s}
+.social-link:hover{transform:translateY(-4px) scale(1.02)}
+.social-link:hover small{color:inherit;opacity:.85}
+.social-link[aria-label="WhatsApp"]:hover{background:#25D366;border-color:#25D366;color:#fff;box-shadow:0 12px 26px rgba(37,211,102,.5)}
+.social-link[aria-label="WhatsApp"]:hover .social-icon{background:#fff;color:#25D366;border-color:#fff}
+.social-link[aria-label="Instagram"]:hover{background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7);border-color:#EE2A7B;color:#fff;box-shadow:0 12px 26px rgba(238,42,123,.45)}
+.social-link[aria-label="Instagram"]:hover .social-icon{background:#fff;color:#EE2A7B;border-color:#fff}
+.social-link[aria-label="Snapchat"]:hover{background:#FFFC00;border-color:#111;color:#111;box-shadow:0 12px 26px rgba(255,252,0,.6)}
+.social-link[aria-label="Snapchat"]:hover .social-icon{background:#fff;color:#111;border-color:#111}
+.social-link[aria-label="TikTok"]:hover{background:#000;border-color:#000;color:#fff;box-shadow:-4px 4px 0 #25F4EE,4px -4px 0 #FE2C55,0 12px 26px rgba(0,0,0,.4)}
+.social-link[aria-label="TikTok"]:hover .social-icon{background:#fff;color:#000;border-color:#fff}
+.social-link:hover .social-icon{transform:rotate(-8deg) scale(1.1)}
+/* send-via buttons */
+.reach-btn:hover:not([disabled]){color:#fff}
+.reach-btn[data-p^="wa"]:hover:not([disabled]){background:#25D366;border-color:#25D366}
+.reach-btn[data-p="ig"]:hover:not([disabled]){background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7);border-color:#EE2A7B}
+.reach-btn[data-p="sc"]:hover:not([disabled]){background:#FFFC00;border-color:#111;color:#111}
+.reach-btn[data-p="tt"]:hover:not([disabled]){background:#000;border-color:#000}
+.reach-btn:hover:not([disabled]) svg{color:currentColor}
 </style>
 </head>
 <body>
